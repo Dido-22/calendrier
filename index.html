@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Planning simple</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Écran de connexion par code -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <h1>Mon planning</h1>
+      <p>Entre ton code d'accès pour continuer :</p>
+
+      <form id="login-form">
+        <label for="access-code">Code d'accès</label>
+        <!-- Exemple de code valide : CODE123 -->
+        <input
+          type="text"
+          id="access-code"
+          placeholder="Ex : CODE123"
+          autocomplete="off"
+          required
+        />
+        <button type="submit">Entrer</button>
+      </form>
+
+      <p id="login-error" class="login-error"></p>
+      <p class="hint">Codes de test : <strong>CODE123</strong>, <strong>CLIENT1</strong>, <strong>TEST2025</strong></p>
+    </div>
+  </div>
+
+  <!-- Application principale (cachée tant que pas connecté) -->
+  <div id="app" class="app hidden">
+    <header class="app-header">
+      <div class="app-header-left">
+        <h2>Planning</h2>
+        <p class="user-info">
+          Connecté avec le code : <span id="current-code"></span>
+        </p>
+      </div>
+      <button id="logout-btn" class="secondary-btn">Changer de code</button>
+    </header>
+
+    <main class="main-layout">
+      <!-- Calendrier -->
+      <section class="card" id="calendar-section">
+        <div class="calendar-header">
+          <button id="prev-month" class="nav-btn">&lt;</button>
+          <h3 id="month-label"></h3>
+          <button id="next-month" class="nav-btn">&gt;</button>
+        </div>
+
+        <div class="calendar-weekdays">
+          <span>Lun</span>
+          <span>Mar</span>
+          <span>Mer</span>
+          <span>Jeu</span>
+          <span>Ven</span>
+          <span>Sam</span>
+          <span>Dim</span>
+        </div>
+
+        <!-- Grille des jours générée en JS -->
+        <div id="calendar-grid" class="calendar-grid"></div>
+
+        <p class="help-text">
+          Clique sur un jour pour le pré-remplir dans le formulaire de disponibilités.
+        </p>
+      </section>
+
+      <!-- Colonne droite : disponibilités + clients -->
+      <section class="side-panel">
+        <!-- Mes disponibilités -->
+        <section class="card">
+          <h3>Mes disponibilités</h3>
+
+          <form id="availability-form" class="availability-form">
+            <div class="form-row">
+              <label for="dispo-date">Date</label>
+              <input type="date" id="dispo-date" required />
+            </div>
+
+            <div class="form-row two-cols">
+              <div>
+                <label for="dispo-start">Début</label>
+                <input type="time" id="dispo-start" required />
+              </div>
+              <div>
+                <label for="dispo-end">Fin</label>
+                <input type="time" id="dispo-end" required />
+              </div>
+            </div>
+
+            <button type="submit" class="primary-btn">Ajouter</button>
+          </form>
+
+          <h4>Créneaux enregistrés</h4>
+          <ul id="availability-list" class="availability-list"></ul>
+
+          <button
+            id="send-availability-btn"
+            class="primary-btn full-width"
+            onclick="envoyerDisponibilites()"
+          >
+            Envoyer mes disponibilités
+          </button>
+
+          <p id="send-status" class="status-message"></p>
+        </section>
+
+        <!-- Mes clients -->
+        <section class="card">
+          <h3>Mes clients</h3>
+          <ul class="client-list">
+            <li>Client Exemple 1</li>
+            <li>Client Exemple 2</li>
+            <li>Client Exemple 3</li>
+          </ul>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
